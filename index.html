@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cronograma de Postagens para o Congresso</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231A1A2E'/><rect x='14' y='4' width='4' height='24' rx='2' fill='%23C9A84C'/><rect x='6' y='11' width='20' height='4' rx='2' fill='%23C9A84C'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --surface2: #F2F1EE;
+    --navy: #1A1A2E;
+    --gold: #C9A84C;
+    --gold-light: #F0E4C0;
+    --text: #2A2A3E;
+    --text-soft: #7A7A8E;
+    --border: #E8E6DF;
+    --phase1: #EEF4F0;
+    --phase1-acc: #4A8B6A;
+    --phase2: #EFF2F8;
+    --phase2-acc: #3A5FA8;
+    --phase3: #F8F2EE;
+    --phase3-acc: #C06030;
+    --phase4: #F5EFF8;
+    --phase4-acc: #7A3A98;
+    --phase5: #FFF8EE;
+    --phase5-acc: #C97A20;
+    --phase6: #FFF0EE;
+    --phase6-acc: #C83020;
+    --phase7: #F0F8F4;
+    --phase7-acc: #287A50;
+    --story: #EEF4FF;
+    --story-acc: #3A60C8;
+    --post: #FFF8EE;
+    --post-acc: #C07A10;
+    --reels: #F5EEFF;
+    --reels-acc: #7030C8;
+    --radius: 14px;
+    --shadow: 0 2px 20px rgba(26,26,46,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 28px 20px 24px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.18);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .logo-icon svg { display: block; }
+
+  .logo-text {
+    text-align: left;
+  }
+
+  .logo-text .site-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+
+  .logo-text .site-sub {
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .header-event {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .header-event span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .header-event .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+
+  .header-event .church-tag {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── NAV TABS ── */
+  .tabs-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: sticky;
+    top: 100px;
+    z-index: 90;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tabs {
+    display: flex;
+    padding: 0 12px;
+    gap: 2px;
+    width: max-content;
+  }
+
+  .tab-btn {
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-soft);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+    letter-spacing: 0.02em;
+  }
+
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; }
+
+  /* ── MAIN ── */
+  main { padding: 20px 16px 80px; max-width: 480px; margin: 0 auto; }
+
+  .phase-section { display: none; }
+  .phase-section.active { display: block; }
+
+  /* ── PHASE HEADER ── */
+  .phase-header {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--gold);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .phase-icon {
+    font-size: 28px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .phase-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .phase-header .phase-dates {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .phase-header .phase-goal {
+    font-size: 13px;
+    color: var(--text);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  .strategy-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  /* ── DAY CARD ── */
+  .day-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: fadeUp .4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-card:nth-child(2) { animation-delay: .05s; }
+  .day-card:nth-child(3) { animation-delay: .10s; }
+  .day-card:nth-child(4) { animation-delay: .15s; }
+  .day-card:nth-child(5) { animation-delay: .20s; }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .day-date-block {
+    text-align: center;
+    min-width: 48px;
+  }
+
+  .day-date-block .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .day-date-block .day-month {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .day-info .day-weekday {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .day-info .day-type-list {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .type-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+
+  .type-badge.post { background: var(--post); color: var(--post-acc); }
+  .type-badge.story { background: var(--story); color: var(--story-acc); }
+  .type-badge.reels { background: var(--reels); color: var(--reels-acc); }
+  .type-badge.live { background: #FFEEEE; color: #C82020; }
+
+  .chevron {
+    font-size: 16px;
+    color: var(--text-soft);
+    transition: transform .25s;
+  }
+
+  .day-card.open .chevron { transform: rotate(180deg); }
+
+  /* ── DAY BODY ── */
+  .day-body {
+    display: none;
+    padding: 0 16px 16px;
+  }
+  .day-card.open .day-body { display: block; }
+
+  /* ── CONTENT BLOCK ── */
+  .content-block {
+    margin-top: 14px;
+  }
+
+  .block-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .block-title .block-icon { font-size: 16px; }
+
+  .block-title h4 {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .time-chip {
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+
+  .content-desc {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .content-desc strong { color: var(--navy); font-weight: 600; }
+
+  .label-sm {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+    margin-top: 12px;
+    display: block;
+  }
+
+  .caption-card {
+    background: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #3A3010;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .caption-num {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .story-block {
+    background: var(--story);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    border: 1px solid #D0DCFF;
+  }
+
+  .story-block .story-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--story-acc);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .story-item {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(60,96,200,0.12);
+  }
+
+  .story-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .story-item:first-child { padding-top: 0; }
+
+  .story-time {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--story-acc);
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  .tip-box {
+    background: linear-gradient(135deg, #FFF8E8, #FEF3D0);
+    border: 1px solid #E8C870;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: #5A4010;
+    line-height: 1.55;
+  }
+
+  .tip-box .tip-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #C07010;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .legend h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── OVERVIEW CARD ── */
+  .overview-card {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 30px rgba(26,26,46,0.20);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .overview-card::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.08);
+  }
+
+  .overview-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: -20px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .overview-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #FFF;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .overview-card h2 span { color: var(--gold); }
+
+  .overview-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  .overview-stats {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+    flex: 1;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat .lbl {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 3px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-soft);
+    z-index: 80;
+  }
+
+  footer span { color: var(--gold); font-weight: 600; }
+
+  /* ── EVENT BADGE ── */
+  .event-day-banner {
+    background: linear-gradient(135deg, #C83020, #E84030);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(200,48,32,0.25);
+  }
+
+  .event-day-banner .ev-icon { font-size: 28px; }
+
+  .event-day-banner h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFF;
+    line-height: 1.1;
+  }
+
+  .event-day-banner p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 2px;
+  }
+
+  /* COPY BUTTON */
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+    color: var(--text-soft);
+    cursor: pointer;
+    margin-top: 6px;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .copy-btn:active { background: var(--surface2); transform: scale(0.97); }
+  .copy-btn.copied { color: #287A50; border-color: #287A50; }
+
+  /* HASHTAG BLOCK */
+  .hashtag-block {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--story-acc);
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  .phase-intro {
+    padding: 0 0 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="#C9A84C" fill-opacity="0.15"/>
+        <rect x="18" y="6" width="4" height="28" rx="2" fill="#C9A84C"/>
+        <rect x="8" y="14" width="24" height="4" rx="2" fill="#C9A84C"/>
+        <circle cx="20" cy="20" r="14" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.3" fill="none"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="site-title">Cronograma de Postagens</div>
+      <div class="site-sub">ADI Macatuba · Congresso 2026</div>
+    </div>
+  </div>
+  <div class="header-event">
+    <span>31 Jul &amp; 1 Ago 2026</span>
+    <span class="dot"></span>
+    <span class="church-tag">@adimacatuba</span>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showPhase(0)">Visão Geral</button>
+    <button class="tab-btn" onclick="showPhase(1)">🌱 Teaser</button>
+    <button class="tab-btn" onclick="showPhase(2)">📣 Revelação</button>
+    <button class="tab-btn" onclick="showPhase(3)">🔥 Aquecimento</button>
+    <button class="tab-btn" onclick="showPhase(4)">⏳ Urgência</button>
+    <button class="tab-btn" onclick="showPhase(5)">⏰ Contagem Final</button>
+    <button class="tab-btn" onclick="showPhase(6)">🎉 Evento</button>
+    <button class="tab-btn" onclick="showPhase(7)">🙏 Pós-Evento</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ===== PHASE 0: OVERVIEW ===== -->
+<section class="phase-section active" id="phase-0">
+  <div class="overview-card">
+    <h2>Congresso <span>ADI Macatuba</span></h2>
+    <p>Estratégia completa de divulgação para as redes sociais — do teaser até o pós-evento.</p>
+    <div class="overview-stats">
+      <div class="stat"><div class="num">65</div><div class="lbl">Dias de prep.</div></div>
+      <div class="stat"><div class="num">7</div><div class="lbl">Fases</div></div>
+      <div class="stat"><div class="num">25+</div><div class="lbl">Publicações</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Dias de evento</div></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <h3>Legenda</h3>
+    <div class="legend-grid">
+      <div class="legend-item"><div class="legend-dot" style="background:#C07A10"></div>Post no Feed</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#3A60C8"></div>Stories</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#7030C8"></div>Reels</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#C82020"></div>Ao vivo</div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div style="font-size:22px">📋</div>
+        <div class="day-info">
+          <div class="day-weekday">Estratégia Geral</div>
+          <div class="day-type-list">
+            <span class="type-badge post">Metodologia</span>
+          </div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="content-desc">
+          <strong>Baseado em grandes igrejas digitais</strong> como Igreja Lagoinha, Hillsong Brasil, Plenitude Worship e perfis de influenciadores cristãos com +100k seguidores, a estratégia segue o funil:<br><br>
+          🌱 <strong>Teaser</strong> → gera curiosidade e antecipação<br>
+          📣 <strong>Revelação</strong> → anúncio oficial e impacto<br>
+          🔥 <strong>Aquecimento</strong> → envolvimento da comunidade<br>
+          ⏳ <strong>Urgência</strong> → pressão positiva de prazo<br>
+          ⏰ <strong>Contagem Final</strong> → posts diários<br>
+          🎉 <strong>Evento</strong> → cobertura ao vivo<br>
+          🙏 <strong>Pós-Evento</strong> → gratidão e memória
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">💡 Boas práticas</div>
+          Poste sempre nos horários de maior engajamento: <strong>11h–13h</strong> e <strong>19h–21h</strong>. Use o Insights do Instagram para validar os melhores horários da sua audiência específica. Mantenha os Stories com votações e perguntas para maximizar alcance orgânico.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div style="font-size:22px">📅</div>
+        <div class="day-info">
+          <div class="day-weekday">Calendário Resumido</div>
+          <div class="day-type-list"><span class="type-badge post">Todas as fases</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <span class="label-sm">Fase 1 · Teaser (28/05 – 07/06)</span>
+        <div class="content-desc">📌 28/05 Story teaser misterioso · 01/06 Post + Stories de lançamento · 05/06 Stories de engajamento</div>
+        <span class="label-sm" style="margin-top:10px">Fase 2 · Revelação (08/06 – 21/06)</span>
+        <div class="content-desc">📌 08/06 ⭐ POST PRINCIPAL + Reels + Stories · 15/06 Post chamada + Stories · 21/06 Stories comunidade</div>
+        <span class="label-sm" style="margin-top:10px">Fase 3 · Aquecimento (22/06 – 13/07)</span>
+        <div class="content-desc">📌 22/06 Stories 40 dias · 25/06 Post expectativa · 29/06 Post engajamento · 02/07 Post info prática · 06/07 Post oração · 09/07 Reels · 13/07 Stories corrente de oração</div>
+        <span class="label-sm" style="margin-top:10px">Fase 4 · Urgência (14/07 – 24/07)</span>
+        <div class="content-desc">📌 14/07 Post 2 semanas · 16/07 Reels depoimentos · 19/07 Post confirmação · 21/07 Post 10 dias · 23/07 Post preparação espiritual</div>
+        <span class="label-sm" style="margin-top:10px">Fase 5 · Contagem Final (25/07 – 30/07)</span>
+        <div class="content-desc">📌 25/07 Post 6 dias · 26/07 Post 5 dias · 27/07 Reels + Stories 4 dias · 28/07 Post 3 dias · 29/07 Stories 2 dias · 30/07 Post AMANHÃ!</div>
+        <span class="label-sm" style="margin-top:10px">Fase 6 · Evento (31/07 – 01/08)</span>
+        <div class="content-desc">📌 31/07 Post manhã + Stories ao vivo · 01/08 Post manhã + Stories ao vivo + Encerramento</div>
+        <span class="label-sm" style="margin-top:10px">Fase 7 · Pós-Evento (02/08 – 07/08)</span>
+        <div class="content-desc">📌 02/08 Carrossel + Stories · 05/08 Reels memória · 07/08 Post agradecimento final</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div style="font-size:22px">🎨</div>
+        <div class="day-info">
+          <div class="day-weekday">Identidade Visual</div>
+          <div class="day-type-list"><span class="type-badge reels">Dicas de Design</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="content-desc">
+          Para manter a imagem <strong>moderna mas fiel aos princípios</strong> da ADI Macatuba, siga estas diretrizes em todos os posts:
+        </div>
+        <span class="label-sm">Paleta de cores sugerida</span>
+        <div class="content-desc">
+          🎨 <strong>Primária:</strong> Azul-marinho escuro (#1A1A2E) ou preto — transmite seriedade e reverência<br>
+          🎨 <strong>Acento:</strong> Dourado (#C9A84C) — nobreza espiritual, sem exageros<br>
+          🎨 <strong>Neutro:</strong> Branco ou off-white — leveza e modernidade<br>
+          🎨 <strong>Destaque:</strong> Azul royal suave — complementar moderno
+        </div>
+        <span class="label-sm" style="margin-top:10px">Tipografia</span>
+        <div class="content-desc">
+          🔠 Títulos: fontes com serifa ou sans-serif bold (ex: Montserrat Bold, Cormorant)<br>
+          🔠 Corpo: fonte limpa e legível (ex: DM Sans, Lato, Nunito)<br>
+          🔠 Evite: fontes cursivas excessivas ou lettering muito informal
+        </div>
+        <span class="label-sm" style="margin-top:10px">Imagens</span>
+        <div class="content-desc">
+          📸 Use fotos reais da comunidade (com permissão) — autenticidade vence estética perfeita<br>
+          📸 Iluminação natural e quente passa acolhimento<br>
+          📸 Evite banco de imagens genérico — prefira registros próprios da ADI Macatuba
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">🛠️ Ferramentas gratuitas</div>
+          <strong>Canva</strong> (para artes estáticas e carrosséis) · <strong>CapCut</strong> (para Reels e vídeos) · <strong>InShot</strong> (edição mobile de vídeo) · <strong>Remove.bg</strong> (remover fundo de fotos) · <strong>Unfold</strong> (templates de stories premium)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div style="font-size:22px">📊</div>
+        <div class="day-info">
+          <div class="day-weekday">Métricas para Acompanhar</div>
+          <div class="day-type-list"><span class="type-badge story">Analytics</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="content-desc">
+          Acompanhe semanalmente pelo <strong>Instagram Insights</strong> os seguintes números:
+        </div>
+        <span class="label-sm">KPIs principais</span>
+        <div class="content-desc">
+          📈 <strong>Alcance de cada post</strong> — quantas pessoas únicas visualizaram<br>
+          ❤️ <strong>Taxa de engajamento</strong> — curtidas + comentários + salvamentos ÷ alcance<br>
+          📌 <strong>Salvamentos</strong> — indicam conteúdo de alto valor (melhor métrica de feed)<br>
+          📲 <strong>Compartilhamentos de Stories</strong> — indica que o conteúdo tocou o suficiente para repassar<br>
+          👥 <strong>Seguidores novos</strong> — acompanhe o crescimento semana a semana<br>
+          🔗 <strong>Cliques no link da bio</strong> — caso use link para inscrição ou localização
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">💡 Benchmark de referência</div>
+          Páginas de igrejas com boa gestão costumam ter 3–8% de taxa de engajamento. Se o seu post do anúncio oficial (08/06) atingir 5%+ de engajamento, a campanha está no caminho certo. Posts com salvamentos altos devem ser "impulsionados" com investimento de R$20–50 para ampliar alcance.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div style="font-size:22px">💡</div>
+        <div class="day-info">
+          <div class="day-weekday">Dicas Extras de Influência</div>
+          <div class="day-type-list"><span class="type-badge reels">Estratégia Avançada</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <span class="label-sm">Rede de amplificação</span>
+        <div class="content-desc">
+          👤 <strong>Liderança:</strong> Peça ao pastor e líderes que compartilhem os posts principais nos próprios perfis pessoais no dia da publicação<br>
+          👤 <strong>Ministério de louvor:</strong> Membros com mais seguidores devem repostar stories nos dias de contagem final<br>
+          👤 <strong>Grupos de WhatsApp:</strong> Compartilhe os posts nos grupos da célula / departamentos — cada compartilhamento é alcance orgânico gratuito
+        </div>
+        <span class="label-sm" style="margin-top:10px">Conteúdo que mais performa em igrejas (baseado em dados)</span>
+        <div class="content-desc">
+          🥇 <strong>Carrosséis</strong> com frases do sermão — altíssimo salvamento<br>
+          🥈 <strong>Reels de bastidores</strong> autênticos — melhor alcance orgânico<br>
+          🥉 <strong>Stories com enquetes/perguntas</strong> — maior engajamento de Stories<br>
+          ✅ <strong>Posts com "marque alguém"</strong> — alcance exponencial por comentários
+        </div>
+        <span class="label-sm" style="margin-top:10px">O que evitar</span>
+        <div class="content-desc">
+          ❌ Posts com muito texto na imagem (Instagram reduz alcance)<br>
+          ❌ Publicar mais de 2 posts no feed no mesmo dia<br>
+          ❌ Ignorar comentários — responda TODOS nos primeiros 30 minutos após publicar<br>
+          ❌ Usar músicas com direitos autorais em Reels que possam ser silenciados<br>
+          ❌ Comprar seguidores ou engajamento — prejudica o alcance orgânico
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+        <div class="day-info">
+          <div class="day-weekday">Hashtags Sugeridas</div>
+          <div class="day-type-list">
+            <span class="type-badge story">Use em todos os posts</span>
+          </div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <span class="label-sm">Hashtags principais</span>
+        <div class="hashtag-block">
+          #ADIMacatuba #CongressoADI #Macatuba #AsambleiasDeDeus #CongressoADIMacatuba #IgrejaViva #FéQueMove #CongresoDeFé #EspiritoDeDeus #Avivamento #PalavraDeDeus #CristoVive #Igreja #CongressoCristão
+        </div>
+        <div class="tip-box" style="margin-top:10px">
+          <div class="tip-title">💡 Dica de uso</div>
+          Coloque as hashtags no <strong>primeiro comentário</strong> do post ou no final da legenda separadas por ponto. Alterne entre hashtags grandes (#Igreja — 50M+) e específicas (#ADIMacatuba) para alcançar tanto novos usuários como a comunidade local.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASE 1: TEASER ===== -->
+<section class="phase-section" id="phase-1">
+  <div class="phase-header">
+    <div class="phase-icon">🌱</div>
+    <div class="phase-intro">
+      <h2>Fase 1: Teaser</h2>
+      <div class="phase-dates">28 de maio – 7 de junho</div>
+      <div class="phase-goal">Gerar curiosidade e expectativa sem revelar detalhes. A missão é <em>provocar</em>.</div>
+      <span class="strategy-tag" style="background:#EEF4F0;color:#4A8B6A">Estratégia: Curiosity Gap</span>
+    </div>
+  </div>
+
+  <!-- 28/05 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">28</div><div class="day-month">Maio</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Quinta-feira</div>
+          <div class="day-type-list"><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">📱</span><h4>Stories – Primeiro Teaser</h4>
+          <span class="time-chip">20h</span>
+        </div>
+        <div class="content-desc">
+          <strong>1 Story:</strong> Fundo escuro (preto ou azul escuro) com o texto centralizado de forma enigmática. Sem logo da igreja por enquanto — apenas a mensagem misteriosa. Use efeito de "texto aparecendo" com a ferramenta de texto do Instagram.
+        </div>
+        <span class="label-sm">Texto do Story</span>
+        <div class="story-block">
+          <div class="story-label">📱 Story 1</div>
+          <div class="story-item">Texto na tela: <strong>"Algo está vindo..."</strong><br>Fonte: grande, centralizada, cor branca ou dourada. Adicione som ambiente de expectativa (ferramenta de música). Duração: 15s.</div>
+          <div class="story-item">Use a ferramenta de <strong>contagem regressiva</strong> apontando para o dia 31/07. Configure com a etiqueta: <em>"Congresso 2026"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01/06 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">01</div><div class="day-month">Jun</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Segunda-feira</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post Feed – Teaser Visual</h4>
+          <span class="time-chip">12h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Imagem:</strong> Arte minimalista com fundo escuro texturizado, símbolo da cruz em dourado, e uma única frase chamativa. Sem revelar data ou local ainda — apenas o símbolo da cruz e o @ da igreja.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          Algo extraordinário está prestes a acontecer. 👁️<br>
+          Há momentos que mudam tudo — e este é um deles.<br>
+          Fique atento. 🕊️<br><br>
+          #ADIMacatuba #EmBreve
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Algo extraordinário está prestes a acontecer. 👁️\nHá momentos que mudam tudo — e este é um deles.\nFique atento. 🕊️\n\n#ADIMacatuba #EmBreve')">📋 Copiar legenda 1</button>
+
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Deus está se movendo. ✨<br>
+          Algo novo está sendo preparado para você, para nós, para a nossa cidade.<br>
+          Em breve, tudo será revelado.<br><br>
+          #ADIMacatuba #Avivamento #EmBreve
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Deus está se movendo. ✨\nAlgo novo está sendo preparado para você, para nós, para a nossa cidade.\nEm breve, tudo será revelado.\n\n#ADIMacatuba #Avivamento #EmBreve')">📋 Copiar legenda 2</button>
+
+        <div class="divider"></div>
+        <div class="block-title">
+          <span class="block-icon">📱</span><h4>Stories</h4>
+          <span class="time-chip">12h30</span>
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories (2 telas)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Compartilhar o post com GIF de fogo ou luz. Texto sobreposto: <em>"Você viu isso?"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Enquete: "Você está pronto para o que vem aí?" ✅ Estou pronto! / 🙏 Orando e esperando</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05/06 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">05</div><div class="day-month">Jun</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Sexta-feira</div>
+          <div class="day-type-list"><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">📱</span><h4>Stories – Engajamento</h4>
+          <span class="time-chip">19h30</span>
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories (3 telas)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Texto: <em>"Você já contou para alguém que algo especial está chegando na ADI Macatuba?"</em> — com música animada</div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Caixa de perguntas: <em>"O que você mais deseja encontrar no próximo encontro da nossa igreja?"</em></div>
+          <div class="story-item"><span class="story-time">Tela 3:</span> Contagem regressiva para 31/07 com texto: <em>"Prepare seu coração 🙏"</em></div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">💡 Dica de engajamento</div>
+          Responda às respostas da caixa de perguntas nos stories seguintes. Isso aumenta o alcance orgânico e cria conexão com a comunidade.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASE 2: REVELAÇÃO ===== -->
+<section class="phase-section" id="phase-2">
+  <div class="phase-header">
+    <div class="phase-icon">📣</div>
+    <div class="phase-intro">
+      <h2>Fase 2: Revelação</h2>
+      <div class="phase-dates">8 de junho – 21 de junho</div>
+      <div class="phase-goal">Anunciar oficialmente o Congresso com impacto máximo. É o post mais importante da campanha.</div>
+      <span class="strategy-tag" style="background:#EFF2F8;color:#3A5FA8">Estratégia: Big Launch</span>
+    </div>
+  </div>
+
+  <!-- 08/06 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">08</div><div class="day-month">Jun</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Segunda-feira ⭐ POST PRINCIPAL</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge reels">Reels</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post Feed – Anúncio Oficial</h4>
+          <span class="time-chip">12h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte completa do evento:</strong> Arte profissional com identidade visual do congresso. Deve conter: nome do evento (Congresso ADI Macatuba), datas (31 de julho e 1º de agosto de 2026), local (endereço da igreja). Design moderno, com elementos gráficos que transmitam fé, poder e comunidade. Fundo com gradiente escuro + elementos dourados.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          🔥 <strong>CONGRESSO ADI MACATUBA 2026</strong> 🔥<br><br>
+          Chegou o momento que estávamos esperando.<br>
+          Nos dias <strong>31 de julho e 1º de agosto</strong>, nossa cidade será palco de um encontro poderoso com a presença de Deus.<br><br>
+          Venha preparado para adorar, ouvir a Palavra e ser transformado. Traga sua família, seus amigos — este é um momento para todos.<br><br>
+          📍 ADI Macatuba<br>
+          📅 31/07 e 01/08/2026<br><br>
+          Salve este post e compartilhe. Deus vai se mover! 🕊️<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #Macatuba #AsambleiasDeDeus
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '🔥 CONGRESSO ADI MACATUBA 2026 🔥\n\nChegou o momento que estávamos esperando.\nNos dias 31 de julho e 1º de agosto, nossa cidade será palco de um encontro poderoso com a presença de Deus.\n\nVenha preparado para adorar, ouvir a Palavra e ser transformado. Traga sua família, seus amigos — este é um momento para todos.\n\n📍 ADI Macatuba\n📅 31/07 e 01/08/2026\n\nSalve este post e compartilhe. Deus vai se mover! 🕊️\n\n#CongressoADIMacatuba #ADIMacatuba #Macatuba #AsambleiasDeDeus')">📋 Copiar legenda 1</button>
+
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          O CONGRESSO ESTÁ CHEGANDO. ✨<br><br>
+          Há momentos na vida que marcam para sempre. Que abrem portas, curam corações e renovam a fé. Este é um desses momentos.<br><br>
+          <strong>Congresso ADI Macatuba 2026</strong><br>
+          📅 31 de julho e 1º de agosto<br>
+          📍 ADI Macatuba — Macatuba/SP<br><br>
+          Marque aqui alguém que precisa estar presente. 👇<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #Macatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'O CONGRESSO ESTÁ CHEGANDO. ✨\n\nHá momentos na vida que marcam para sempre. Que abrem portas, curam corações e renovam a fé. Este é um desses momentos.\n\nCongresso ADI Macatuba 2026\n📅 31 de julho e 1º de agosto\n📍 ADI Macatuba — Macatuba/SP\n\nMarque aqui alguém que precisa estar presente. 👇\n\n#CongressoADIMacatuba #ADIMacatuba #Macatuba')">📋 Copiar legenda 2</button>
+
+        <div class="divider"></div>
+        <div class="block-title">
+          <span class="block-icon">🎬</span><h4>Reels – Chamada Cinematográfica</h4>
+          <span class="time-chip">18h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Vídeo de 15–30 segundos:</strong> Montagem com imagens impactantes da cidade de Macatuba, interior da igreja, momentos de adoração anteriores. Música instrumental de fundo (louvores da própria igreja). Texto animado: "O momento chegou. Congresso ADI Macatuba. 31 Jul & 01 Ago." Finaliza com logo da igreja e @adimacatuba.
+        </div>
+
+        <div class="divider"></div>
+        <div class="block-title">
+          <span class="block-icon">📱</span><h4>Stories</h4>
+          <span class="time-chip">12h30</span>
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories (4 telas)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Animação com texto: <em>"JÁ É OFICIAL! 🔥"</em> — fundo com glitter ou confetes virtuais</div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Compartilhar o post com texto sobreposto: <em>"Salva e compartilha! 🙏"</em></div>
+          <div class="story-item"><span class="story-time">Tela 3:</span> Card com datas e local, destaque em dourado. Botão "Toque para saber mais" apontando para o bio da página</div>
+          <div class="story-item"><span class="story-time">Tela 4:</span> Enquete: "Você vai estar presente?" ✅ Com certeza! / 🙏 Ainda orando sobre isso</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">⭐ Este é o post mais importante</div>
+          Invista na qualidade visual desta arte. Use Canva Pro ou contrate um designer. Peça aos membros da liderança que compartilhem nos próprios perfis no mesmo dia.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15/06 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">15</div><div class="day-month">Jun</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Segunda-feira</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post – Chamada de Participação</h4>
+          <span class="time-chip">12h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte com versículo bíblico</strong> relacionado a reunião/comunidade/poder de Deus (sugestão: Isaías 58:8 ou Salmos 133:1). Layout clean, fontes grandes, identidade visual consistente com o anúncio.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          "Quão bom e quão suave é que os irmãos habitem juntos em unidade!" — Salmos 133:1<br><br>
+          O Congresso ADI Macatuba 2026 é muito mais do que um evento. É um reencontro, uma renovação, uma experiência com Deus ao lado da família de fé.<br><br>
+          Garanta sua presença: 📅 31/07 e 01/08 · ADI Macatuba<br><br>
+          #CongressoADIMacatuba #FamíliaDeFé
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '\"Quão bom e quão suave é que os irmãos habitem juntos em unidade!\" — Salmos 133:1\n\nO Congresso ADI Macatuba 2026 é muito mais do que um evento. É um reencontro, uma renovação, uma experiência com Deus ao lado da família de fé.\n\nGaranta sua presença: 📅 31/07 e 01/08 · ADI Macatuba\n\n#CongressoADIMacatuba #FamíliaDeFé')">📋 Copiar legenda 1</button>
+
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Dois dias. Uma cidade. A presença de Deus.<br><br>
+          O Congresso ADI Macatuba 2026 está chegando, e queremos você lá — com sua família, seus amigos, sua história.<br><br>
+          Não deixe passar essa oportunidade. Nos vemos em 31/07 e 01/08! 🙏<br><br>
+          Marque quem vai junto com você! 👇<br><br>
+          #CongressoADIMacatuba #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Dois dias. Uma cidade. A presença de Deus.\n\nO Congresso ADI Macatuba 2026 está chegando, e queremos você lá — com sua família, seus amigos, sua história.\n\nNão deixe passar essa oportunidade. Nos vemos em 31/07 e 01/08! 🙏\n\nMarque quem vai junto com você! 👇\n\n#CongressoADIMacatuba #ADIMacatuba')">📋 Copiar legenda 2</button>
+
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Compartilhar o post. Texto: <em>"Você já marcou na agenda? 📅"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Contagem regressiva para 31/07 com fundo colorido. Texto: <em>"Faltam X dias — e a expectativa só aumenta!"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21/06 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">21</div><div class="day-month">Jun</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Domingo</div>
+          <div class="day-type-list"><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">📱</span><h4>Stories – Perguntas da Comunidade</h4>
+          <span class="time-chip">20h</span>
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories (2 telas)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Caixa de perguntas: <em>"O que você está crendo que Deus vai fazer no Congresso ADI 2026?"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Enquete: "Você já convidou alguém?" 🙏 Sim, já convidei! / 📲 Vou convidar agora!</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">💡 Estratégia de UGC</div>
+          Reposte nos stories as respostas mais emocionantes da caixa de perguntas. Isso cria conteúdo gerado pelos usuários (UGC) e aumenta o senso de pertencimento da comunidade.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASE 3: AQUECIMENTO ===== -->
+<section class="phase-section" id="phase-3">
+  <div class="phase-header">
+    <div class="phase-icon">🔥</div>
+    <div class="phase-intro">
+      <h2>Fase 3: Aquecimento</h2>
+      <div class="phase-dates">22 de junho – 13 de julho</div>
+      <div class="phase-goal">Manter o engajamento com conteúdo de valor: informações práticas, versículos, oração e envolvimento da comunidade.</div>
+      <span class="strategy-tag" style="background:#F8F2EE;color:#C06030">Estratégia: Community Building</span>
+    </div>
+  </div>
+
+  <!-- 22/06 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">22</div><div class="day-month">Jun</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Segunda-feira</div>
+          <div class="day-type-list"><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">📱</span><h4>Stories – Contagem Começa (40 dias)</h4>
+          <span class="time-chip">20h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Marco simbólico:</strong> Inicie oficialmente a contagem regressiva de 40 dias — número carregado de simbolismo bíblico (40 dias de Moisés no monte, de Jesus no deserto). Use esse paralelo com sabedoria e de forma leve.
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories (3 telas)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Contagem regressiva grande com o número 39 (dias restantes). Texto: <em>"A partir de hoje, 39 dias para o Congresso ADI Macatuba 2026! 🔥"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Fundo bíblico com texto: <em>"40 dias foi o tempo de Moisés no monte, de Jesus no deserto. Que esses dias antes do nosso congresso sejam também de preparação e encontro com Deus 🙏"</em></div>
+          <div class="story-item"><span class="story-time">Tela 3:</span> Enquete: "Você vai usar esse tempo para se preparar?" 🙏 Sim, em oração! / 🔥 Já estou ansioso!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 25/06 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">25</div><div class="day-month">Jun</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Quinta-feira</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post – Mensagem de Expectativa</h4>
+          <span class="time-chip">19h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte com mensagem motivacional</strong> para o povo de Deus. Fundo com textura elegante, tipografia forte e versículo de impacto. Mantenha a identidade visual do congresso.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          Faltam pouco mais de 5 semanas. ✨<br><br>
+          Mas o congresso já começou em nós — nos momentos de oração, na Palavra que temos meditado, no coração que vai sendo preparado por Deus.<br><br>
+          Este é o tempo de expectativa. E ela já é, em si mesma, um ato de fé. 🙏<br><br>
+          #CongressoADIMacatuba #EsperaEmDeus #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Faltam pouco mais de 5 semanas. ✨\n\nMas o congresso já começou em nós — nos momentos de oração, na Palavra que temos meditado, no coração que vai sendo preparado por Deus.\n\nEste é o tempo de expectativa. E ela já é, em si mesma, um ato de fé. 🙏\n\n#CongressoADIMacatuba #EsperaEmDeus #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          "Porque eu sei os planos que tenho para vocês..." — Jeremias 29:11<br><br>
+          O Senhor tem um plano para esses dois dias. Para cada vida que estiver presente. Para a nossa cidade.<br><br>
+          Congresso ADI Macatuba 2026 → 31 de julho e 1º de agosto. Você vai estar lá? 🔥<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #Macatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '\"Porque eu sei os planos que tenho para vocês...\" — Jeremias 29:11\n\nO Senhor tem um plano para esses dois dias. Para cada vida que estiver presente. Para a nossa cidade.\n\nCongresso ADI Macatuba 2026 → 31 de julho e 1º de agosto. Você vai estar lá? 🔥\n\n#CongressoADIMacatuba #ADIMacatuba #Macatuba')">📋 Copiar legenda 2</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 29/06 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">29</div><div class="day-month">Jun</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Domingo</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post – Engajamento da Comunidade</h4>
+          <span class="time-chip">11h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte com pergunta interativa:</strong> Post voltado a gerar comentários. Fundo simples com tipografia grande e uma pergunta direta para a comunidade. Ótimo para aumentar o alcance orgânico via comentários.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          Uma pergunta para você antes do Congresso ADI Macatuba 2026 🙏<br><br>
+          O que você está crendo que Deus vai fazer na sua vida nesses dois dias?<br><br>
+          Declara aqui embaixo, porque fé declarada move montanhas! 🔥<br><br>
+          📅 31/07 e 01/08 · ADI Macatuba<br><br>
+          #CongressoADIMacatuba #FéDeclarada #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Uma pergunta para você antes do Congresso ADI Macatuba 2026 🙏\n\nO que você está crendo que Deus vai fazer na sua vida nesses dois dias?\n\nDeclara aqui embaixo, porque fé declarada move montanhas! 🔥\n\n📅 31/07 e 01/08 · ADI Macatuba\n\n#CongressoADIMacatuba #FéDeclarada #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Conta pra gente: o que te motivou a confirmar presença no Congresso ADI Macatuba 2026? 👇<br><br>
+          Queremos saber a história por trás de cada "eu vou". Pode ser uma palavra, uma oração, um desejo de coração — compartilha aqui! 🙏<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #Comunidade
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Conta pra gente: o que te motivou a confirmar presença no Congresso ADI Macatuba 2026? 👇\n\nQueremos saber a história por trás de cada \"eu vou\". Pode ser uma palavra, uma oração, um desejo de coração — compartilha aqui! 🙏\n\n#CongressoADIMacatuba #ADIMacatuba #Comunidade')">📋 Copiar legenda 2</button>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories — 20h</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Compartilhar o post. Texto: <em>"Já comentou no post? Adoramos ler cada resposta 💛"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Repostar respostas marcantes recebidas na semana (caixa de perguntas anterior). <em>"Olha o que o povo de Deus está esperando! 🙏"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">02</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Quinta-feira</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">📍</span><h4>Post – Informações Práticas</h4>
+          <span class="time-chip">12h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte informativa:</strong> Card com layout de "Como chegar", incluindo endereço, dias, horários das programações e se haverá estacionamento/transporte. Usar ícones clean e cores da identidade visual.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          📍 Tudo que você precisa saber para estar presente no Congresso ADI Macatuba 2026!<br><br>
+          📅 31 de julho e 1º de agosto<br>
+          🕗 Horários: [inserir horários da programação]<br>
+          📌 Endereço: [inserir endereço completo]<br>
+          🅿️ Estacionamento: [informar disponibilidade]<br><br>
+          Salve este post para não perder nenhum detalhe! 📌<br><br>
+          #CongressoADIMacatuba #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '📍 Tudo que você precisa saber para estar presente no Congresso ADI Macatuba 2026!\n\n📅 31 de julho e 1º de agosto\n🕗 Horários: [inserir horários da programação]\n📌 Endereço: [inserir endereço completo]\n🅿️ Estacionamento: [informar disponibilidade]\n\nSalve este post para não perder nenhum detalhe! 📌\n\n#CongressoADIMacatuba #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Sem desculpas para faltar! 😄<br><br>
+          Aqui está TUDO que você precisa saber para estar presente no Congresso ADI Macatuba 2026:<br><br>
+          📅 31/07 e 01/08/2026<br>
+          📌 [endereço da igreja]<br>
+          🕗 [horários]<br><br>
+          Compartilha com quem precisa saber! 👇<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #Macatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Sem desculpas para faltar! 😄\n\nAqui está TUDO que você precisa saber para estar presente no Congresso ADI Macatuba 2026:\n\n📅 31/07 e 01/08/2026\n📌 [endereço da igreja]\n🕗 [horários]\n\nCompartilha com quem precisa saber! 👇\n\n#CongressoADIMacatuba #ADIMacatuba #Macatuba')">📋 Copiar legenda 2</button>
+
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> <em>"Alguém ainda tem dúvidas sobre como chegar? Abre o link na bio 👆 ou manda mensagem aqui!"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">06</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Domingo</div>
+          <div class="day-type-list"><span class="type-badge story">Stories</span><span class="type-badge post">Post</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🤲</span><h4>Post + Stories – Semana de Oração</h4>
+          <span class="time-chip">19h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte devocional:</strong> Post convocando a comunidade para uma semana especial de oração pelo congresso. Layout com mãos abertas ou luz solar, tipografia suave. Mensagem de coletividade espiritual.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          CONVOCAÇÃO. 🙏<br><br>
+          Faltam 25 dias para o Congresso ADI Macatuba 2026 e queremos convocar nossa comunidade para uma semana de oração intencional.<br><br>
+          Ore por cada participante. Pela nossa cidade. Pela liderança. Para que a presença de Deus seja tão forte que cada vida seja transformada.<br><br>
+          "Se o meu povo, que se chama pelo meu nome, se humilhar..." — 2 Crônicas 7:14<br><br>
+          #CongressoADIMacatuba #OraçãoPeloCongresso #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'CONVOCAÇÃO. 🙏\n\nFaltam 25 dias para o Congresso ADI Macatuba 2026 e queremos convocar nossa comunidade para uma semana de oração intencional.\n\nOre por cada participante. Pela nossa cidade. Pela liderança. Para que a presença de Deus seja tão forte que cada vida seja transformada.\n\n\"Se o meu povo, que se chama pelo meu nome, se humilhar...\" — 2 Crônicas 7:14\n\n#CongressoADIMacatuba #OraçãoPeloCongresso #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Os grandes mover de Deus começam na oração silenciosa de pessoas comuns. 🕊️<br><br>
+          Nessa semana, antes do Congresso ADI Macatuba 2026, que tal reservar pelo menos 10 minutos por dia para interceder pelo evento?<br><br>
+          Ore pela unidade, pela salvação de almas, pela cura de corações. O Senhor ouve! 🙏<br><br>
+          #OraçãoPeloCongresso #CongressoADIMacatuba #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Os grandes mover de Deus começam na oração silenciosa de pessoas comuns. 🕊️\n\nNessa semana, antes do Congresso ADI Macatuba 2026, que tal reservar pelo menos 10 minutos por dia para interceder pelo evento?\n\nOre pela unidade, pela salvação de almas, pela cura de corações. O Senhor ouve! 🙏\n\n#OraçãoPeloCongresso #CongressoADIMacatuba #ADIMacatuba')">📋 Copiar legenda 2</button>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> <em>"Você topa orar pelo congresso essa semana? 🙏"</em> Enquete: ✅ Topo! / 🔥 Já estou orando!</div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Compartilhar o post. Texto: <em>"Reposta esse story se você entrou na corrente de oração! 🙏"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 09/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">09</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Quinta-feira</div>
+          <div class="day-type-list"><span class="type-badge reels">Reels</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🎬</span><h4>Reels – Chamada Criativa</h4>
+          <span class="time-chip">19h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Vídeo de 15–20s:</strong> Reel criativo no formato "Razões para estar no Congresso". Texto na tela com animação rápida: "Porque você precisa de renovação // Porque a sua cidade precisa // Porque Deus está se movendo // Congresso ADI Macatuba · 31/07 e 01/08". Pode usar membros da Igreja segurando cartazes com as frases (formato UGC).
+        </div>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories (2 telas)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Compartilhar o Reels. Texto: <em>"Você se identificou com algum desses motivos? Me conta aqui! 💬"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Contagem regressiva. Texto: <em>"Faltam X dias! Você já está na expectativa? 🙏"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">13</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Domingo</div>
+          <div class="day-type-list"><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🤲</span><h4>Stories – Corrente de Oração</h4>
+          <span class="time-chip">20h</span>
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories (3 telas)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Texto: <em>"Estamos em oração pelo Congresso ADI Macatuba 2026 🙏 Faltam 18 dias!"</em> — fundo com imagem suave de luz</div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> <em>"Você quer orar junto com a gente? Compartilha esse story com o emoji 🙏 para entrarmos na corrente!"</em></div>
+          <div class="story-item"><span class="story-time">Tela 3:</span> Enquete: "Você já está orando pelo congresso?" 🙏 Estou! / 🔥 Vou começar agora</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASE 4: URGÊNCIA ===== -->
+<section class="phase-section" id="phase-4">
+  <div class="phase-header">
+    <div class="phase-icon">⏳</div>
+    <div class="phase-intro">
+      <h2>Fase 4: Urgência</h2>
+      <div class="phase-dates">14 de julho – 24 de julho</div>
+      <div class="phase-goal">Aumentar a frequência de publicações e criar senso de urgência positiva. Quem ainda não confirmou, precisa confirmar agora.</div>
+      <span class="strategy-tag" style="background:#F5EFF8;color:#7A3A98">Estratégia: FOMO + Urgência</span>
+    </div>
+  </div>
+
+  <!-- 14/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">14</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Segunda-feira</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post – 2 Semanas para o Congresso</h4>
+          <span class="time-chip">12h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte com destaque numérico:</strong> Design impactante com o número "2 semanas" em destaque visual. Pode usar o número "14" em tipografia grande (14 dias). Identidade visual do congresso.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          2 SEMANAS. 🔥<br><br>
+          Faltam apenas 2 semanas para o Congresso ADI Macatuba 2026.<br>
+          Você já está preparado? Não estamos falando só de agenda — estamos falando de coração aberto, de fé ativa.<br><br>
+          Esses dois dias vão mudar algo em você. Garanta sua presença.<br><br>
+          📅 31/07 e 01/08 · ADI Macatuba<br><br>
+          #CongressoADIMacatuba #2Semanas #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '2 SEMANAS. 🔥\n\nFaltam apenas 2 semanas para o Congresso ADI Macatuba 2026.\nVocê já está preparado? Não estamos falando só de agenda — estamos falando de coração aberto, de fé ativa.\n\nEsses dois dias vão mudar algo em você. Garanta sua presença.\n\n📅 31/07 e 01/08 · ADI Macatuba\n\n#CongressoADIMacatuba #2Semanas #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          A dois domingos de agora, o Congresso ADI Macatuba 2026 já terá acontecido.<br><br>
+          Vai ser um daqueles que ficaram de fora — ou vai estar lá, presente, experimentando a Deus junto com a nossa família de fé?<br><br>
+          A escolha é agora. 🙏<br>
+          📅 31/07 e 01/08 · @adimacatuba<br><br>
+          #CongressoADIMacatuba #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'A dois domingos de agora, o Congresso ADI Macatuba 2026 já terá acontecido.\n\nVai ser um daqueles que ficaram de fora — ou vai estar lá, presente, experimentando a Deus junto com a nossa família de fé?\n\nA escolha é agora. 🙏\n📅 31/07 e 01/08 · @adimacatuba\n\n#CongressoADIMacatuba #ADIMacatuba')">📋 Copiar legenda 2</button>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Contagem regressiva de 17 dias. Texto animado: <em>"2 semanas! Compartilha se você vai estar lá! 🔥"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Enquete: "Você já confirmou sua presença para alguém?" ✅ Sim, fiz isso! / 📲 Vou fazer agora</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">16</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Quinta-feira</div>
+          <div class="day-type-list"><span class="type-badge reels">Reels</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🎬</span><h4>Reels – "Por Que Você Precisa Estar Lá"</h4>
+          <span class="time-chip">19h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Reel de 20–30s no formato depoimento rápido:</strong> Membros da igreja (3 a 5 pessoas) respondendo em vídeo curto de 3–5s cada: <em>"Eu vou ao Congresso ADI Macatuba porque..."</em>. Editar com corte rápido, música de fundo animada, legenda automática ativada. Finaliza com a arte do congresso + datas.
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories — 19h30</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Compartilhar o Reels. Texto sobreposto: <em>"Qual é o seu motivo? Me conta aqui! 👇"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Caixa de texto: <em>"Complete a frase: Eu vou ao Congresso ADI Macatuba porque... ✍️"</em></div>
+          <div class="story-item"><span class="story-time">Tela 3:</span> Contagem regressiva para 31/07. Texto: <em>"Faltam X dias — e a expectativa só aumenta! 🔥"</em></div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">💡 Dica de produção</div>
+          Grave os depoimentos de forma espontânea, sem roteiro decorado — autenticidade performa melhor que perfeição. Filme na iluminação natural (perto de janela) e use o microfone do celular próximo ao rosto. Ative as legendas automáticas no Instagram ao publicar.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">19</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Sábado</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post – Confirmação de Presença</h4>
+          <span class="time-chip">10h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte com chamada direta:</strong> Imagem vibrante convidando as pessoas a confirmarem presença. "Você está confirmado?" em tipografia grande. Layout clean com identidade do congresso.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          VOCÊ ESTÁ CONFIRMADO? ✅<br><br>
+          O Congresso ADI Macatuba 2026 está a menos de 2 semanas! Se você ainda não planejou sua presença, este é o momento.<br><br>
+          Comente aqui: "CONFIRMADO!" para entrarmos juntos nessa expectativa. 🙏🔥<br><br>
+          📅 31/07 e 01/08 · ADI Macatuba<br><br>
+          #CongressoADIMacatuba #Confirmado #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'VOCÊ ESTÁ CONFIRMADO? ✅\n\nO Congresso ADI Macatuba 2026 está a menos de 2 semanas! Se você ainda não planejou sua presença, este é o momento.\n\nComente aqui: \"CONFIRMADO!\" para entrarmos juntos nessa expectativa. 🙏🔥\n\n📅 31/07 e 01/08 · ADI Macatuba\n\n#CongressoADIMacatuba #Confirmado #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Pensa comigo: como você quer que seja a sua vida depois do Congresso ADI Macatuba 2026?<br><br>
+          Mais próximo de Deus? Com a fé renovada? Com o coração curado?<br>
+          Então venha. Deus encontra quem O busca. 🔥<br><br>
+          31/07 e 01/08 · ADI Macatuba<br>
+          Comente "EU VOU!" 👇<br><br>
+          #CongressoADIMacatuba #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Pensa comigo: como você quer que seja a sua vida depois do Congresso ADI Macatuba 2026?\n\nMais próximo de Deus? Com a fé renovada? Com o coração curado?\nEntão venha. Deus encontra quem O busca. 🔥\n\n31/07 e 01/08 · ADI Macatuba\nComente \"EU VOU!\" 👇\n\n#CongressoADIMacatuba #ADIMacatuba')">📋 Copiar legenda 2</button>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Enquete rápida: "Você vai?" ✅ EU VOU! / 🙏 Estou orando</div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Contagem regressiva. Texto: <em>"Faltam X dias! A expectativa tá no máximo aqui 🔥"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">21</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Terça-feira — 10 dias!</div>
+          <div class="day-type-list"><span class="type-badge story">Stories</span><span class="type-badge post">Post</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post + Stories – Marco dos 10 Dias</h4>
+          <span class="time-chip">12h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte de marco numérico:</strong> "10 DIAS" em tipografia impactante. Este é um marco psicológico importante — dígito único chegando. Cria senso de proximidade real com o evento.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          10 DIAS. 🔥<br><br>
+          Dois dígitos viraram um. E a proximidade do Congresso ADI Macatuba 2026 já é quase palpável.<br><br>
+          Em 10 dias, nossa cidade vai se reunir em nome de Jesus. Em 10 dias, algo vai mudar. Em 10 dias, você vai querer ter estado lá.<br><br>
+          📅 31/07 e 01/08 · ADI Macatuba<br><br>
+          #CongressoADIMacatuba #10Dias #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '10 DIAS. 🔥\n\nDois dígitos viraram um. E a proximidade do Congresso ADI Macatuba 2026 já é quase palpável.\n\nEm 10 dias, nossa cidade vai se reunir em nome de Jesus. Em 10 dias, algo vai mudar. Em 10 dias, você vai querer ter estado lá.\n\n📅 31/07 e 01/08 · ADI Macatuba\n\n#CongressoADIMacatuba #10Dias #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          10 dias para o Congresso ADI Macatuba 2026. ✨<br><br>
+          Às vezes 10 dias parece muito. Mas pensa: em 10 dias, a experiência que você tanto esperou vai estar acontecendo — ao vivo, diante dos seus olhos.<br><br>
+          Não deixa o tempo passar sem se preparar. Ore, jejue se sentir no coração, e venha pronto para receber. 🙏<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #10Dias
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '10 dias para o Congresso ADI Macatuba 2026. ✨\n\nÀs vezes 10 dias parece muito. Mas pensa: em 10 dias, a experiência que você tanto esperou vai estar acontecendo — ao vivo, diante dos seus olhos.\n\nNão deixa o tempo passar sem se preparar. Ore, jejue se sentir no coração, e venha pronto para receber. 🙏\n\n#CongressoADIMacatuba #ADIMacatuba #10Dias')">📋 Copiar legenda 2</button>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories — 20h</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Contagem regressiva grande para 31/07. Texto animado: <em>"10 DIAS! Você já está sentindo? 🔥"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Enquete: "Como está sua expectativa?" 🔥 No máximo! / 🙏 Crescendo a cada dia</div>
+          <div class="story-item"><span class="story-time">Tela 3:</span> <em>"Compartilha esse story com quem você quer levar no congresso! 👇"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 23/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">23</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Quarta-feira</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🙏</span><h4>Post – Preparação Espiritual</h4>
+          <span class="time-chip">19h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte devocional:</strong> Imagem de paz e meditação. Layout com versículo bíblico de preparação. Fundo suave com tipografia elegante. Mensagem de preparação do coração para o evento.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          Prepare seu coração. ✨<br><br>
+          A uma semana do Congresso ADI Macatuba 2026, mais do que preparar a agenda, é tempo de preparar o coração.<br><br>
+          Reserve momentos de oração, de silêncio diante de Deus. Chegar preparado muda tudo.<br><br>
+          "Aproximai-vos de Deus, e ele se aproximará de vós." — Tiago 4:8<br><br>
+          #CongressoADIMacatuba #PrepareOCoração #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Prepare seu coração. ✨\n\nA uma semana do Congresso ADI Macatuba 2026, mais do que preparar a agenda, é tempo de preparar o coração.\n\nReserve momentos de oração, de silêncio diante de Deus. Chegar preparado muda tudo.\n\n\"Aproximai-vos de Deus, e ele se aproximará de vós.\" — Tiago 4:8\n\n#CongressoADIMacatuba #PrepareOCoração #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          8 dias. Uma semana. O coração já anseia.<br><br>
+          Antes de entrar no congresso pelas portas da igreja, entre por ele pelas portas da oração. Prepare sua alma para receber o que Deus tem guardado para você.<br><br>
+          Nos vemos em 31/07 e 01/08! 🙏<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #OraçãoEEspera
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '8 dias. Uma semana. O coração já anseia.\n\nAntes de entrar no congresso pelas portas da igreja, entre por ele pelas portas da oração. Prepare sua alma para receber o que Deus tem guardado para você.\n\nNos vemos em 31/07 e 01/08! 🙏\n\n#CongressoADIMacatuba #ADIMacatuba #OraçãoEEspera')">📋 Copiar legenda 2</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASE 5: CONTAGEM FINAL ===== -->
+<section class="phase-section" id="phase-5">
+  <div class="phase-header">
+    <div class="phase-icon">⏰</div>
+    <div class="phase-intro">
+      <h2>Fase 5: Contagem Final</h2>
+      <div class="phase-dates">25 de julho – 30 de julho</div>
+      <div class="phase-goal">Posts diários de contagem regressiva. Alta frequência, conteúdo emocional e engajamento intenso.</div>
+      <span class="strategy-tag" style="background:#FFF8EE;color:#C97A20">Estratégia: Daily Countdown</span>
+    </div>
+  </div>
+
+  <!-- 25/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">25</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Sexta-feira — 6 dias!</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post – 6 Dias</h4>
+          <span class="time-chip">12h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte da série de contagem:</strong> Comece uma série visual com design consistente. Tipografia enorme com o número "6" centralizado. Subtítulo: "dias para o Congresso ADI Macatuba". Esta série deve ter o mesmo layout todos os dias — mude apenas o número.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          6 DIAS. ✨<br><br>
+          Você pode sentir? A expectativa está no ar. O povo de Deus está se preparando. A cidade está prestes a ser impactada.<br><br>
+          Contagem regressiva para o Congresso ADI Macatuba 2026! 🔥<br>
+          📅 31/07 e 01/08 · ADI Macatuba<br><br>
+          Marque quem vai estar lá com você! 👇<br><br>
+          #CongressoADIMacatuba #6Dias #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '6 DIAS. ✨\n\nVocê pode sentir? A expectativa está no ar. O povo de Deus está se preparando. A cidade está prestes a ser impactada.\n\nContagem regressiva para o Congresso ADI Macatuba 2026! 🔥\n📅 31/07 e 01/08 · ADI Macatuba\n\nMarque quem vai estar lá com você! 👇\n\n#CongressoADIMacatuba #6Dias #ADIMacatuba')">📋 Copiar legenda 1</button>
+
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories — 20h</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Contagem regressiva grande. Texto animado: <em>"6 dias! 🔥 Você tá pronto?"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Caixa de texto: <em>"Me conta o que você está esperando de Deus neste congresso ✍️"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 26/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">26</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Sábado — 5 dias!</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post – 5 Dias</h4>
+          <span class="time-chip">10h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte da série de contagem:</strong> Mesmo layout dos outros dias da contagem — número "5" centralizado, identidade visual do congresso. Publicar no sábado pela manhã para aproveitar o maior tempo livre do final de semana.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          5 DIAS. 🕊️✨<br><br>
+          Daqui a 5 dias, Macatuba vai ser diferente. Corações que chegarem carregados vão sair aliviados. Vidas que chegarem sem direção vão encontrar o caminho.<br><br>
+          Porque onde o povo de Deus se reúne, Ele está presente. 🙏<br><br>
+          Congresso ADI Macatuba 2026 · 31/07 e 01/08<br><br>
+          #CongressoADIMacatuba #5Dias #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '5 DIAS. 🕊️✨\n\nDaqui a 5 dias, Macatuba vai ser diferente. Corações que chegarem carregados vão sair aliviados. Vidas que chegarem sem direção vão encontrar o caminho.\n\nPorque onde o povo de Deus se reúne, Ele está presente. 🙏\n\nCongresso ADI Macatuba 2026 · 31/07 e 01/08\n\n#CongressoADIMacatuba #5Dias #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Você já fez seus planos para 31/07 e 01/08? 🗓️<br><br>
+          Faltam 5 dias para o Congresso ADI Macatuba 2026 e queremos ver VOCÊ lá.<br><br>
+          Fala com a família. Organize a agenda. Reserve esses dois dias para Deus — Ele vai fazer a parte Dele. 🔥🙏<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #5Dias
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Você já fez seus planos para 31/07 e 01/08? 🗓️\n\nFaltam 5 dias para o Congresso ADI Macatuba 2026 e queremos ver VOCÊ lá.\n\nFala com a família. Organize a agenda. Reserve esses dois dias para Deus — Ele vai fazer a parte Dele. 🔥🙏\n\n#CongressoADIMacatuba #ADIMacatuba #5Dias')">📋 Copiar legenda 2</button>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories — 10h30</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Contagem regressiva. <em>"5 dias! Hoje é sábado — hora de avisar a família e os amigos sobre o congresso! 🙏"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Enquete: "Você já convidou alguém essa semana?" ✅ Sim! / 📲 Vou fazer agora!</div>
+        </div>
+        <div class="story-block" style="margin-top:10px">
+          <div class="story-label">📱 Stories — 20h</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> <em>"Faltam 5 dias e a nossa equipe está trabalhando com toda dedicação para receber vocês 🙏 Ore por nós!"</em> (pode mostrar bastidores de preparação)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 27/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">27</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Domingo — 4 dias!</div>
+          <div class="day-type-list"><span class="type-badge story">Stories</span><span class="type-badge reels">Reels</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🎬</span><h4>Reels + Stories – Domingo de Preparação</h4>
+          <span class="time-chip">11h · 19h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Reel de bastidores:</strong> Mostre a equipe da ADI Macatuba durante o culto dominical orando pelo congresso. Pode ser um vídeo de 15–20s dos bastidores de preparação (montagem de palco, ensaio de louvor, organização do espaço). Música envolvente de fundo.
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories manhã — 11h</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Contagem regressiva. <em>"Domingo! 4 dias para o Congresso ADI Macatuba 2026! Nossa equipe está em oração agora 🙏"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Enquete: "Como está sua expectativa hoje?" 🔥 ALTÍSSIMA! / 🕊️ Em paz e preparado</div>
+        </div>
+        <div class="story-block" style="margin-top:10px">
+          <div class="story-label">📱 Stories noite — 19h</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> <em>"Compartilha esse story com alguém que você quer ver no congresso essa semana! 👉"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Enquete: "Já está organizado para os dois dias?" ✅ Tudo certo! / 🗓️ Ainda organizando</div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">💡 Estratégia de domingo</div>
+          O domingo tem ótima taxa de alcance para igrejas. Aproveite o culto para fazer um anúncio ao vivo e pedir que os membros compartilhem o story do congresso diretamente do culto — cria um efeito viral orgânico.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 28/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">28</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Segunda-feira — 3 dias!</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post – 3 Dias</h4>
+          <span class="time-chip">12h</span>
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          3 DIAS. 🙏🔥<br><br>
+          Em 3 dias, nossa cidade vai ser diferente. Corações vão ser tocados. Vidas vão ser transformadas. Deus vai se mover de forma poderosa.<br><br>
+          Você vai estar lá? Congresso ADI Macatuba 2026 · 31/07 e 01/08<br><br>
+          Compartilha! Que todos saibam! 📢<br><br>
+          #CongressoADIMacatuba #3Dias #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, '3 DIAS. 🙏🔥\n\nEm 3 dias, nossa cidade vai ser diferente. Corações vão ser tocados. Vidas vão ser transformadas. Deus vai se mover de forma poderosa.\n\nVocê vai estar lá? Congresso ADI Macatuba 2026 · 31/07 e 01/08\n\nCompartilha! Que todos saibam! 📢\n\n#CongressoADIMacatuba #3Dias #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Falta pouco. 🕊️<br><br>
+          3 dias para o Congresso ADI Macatuba 2026. Cada dia que passa é uma oportunidade de nos prepararmos em oração.<br><br>
+          Deus já está trabalhando. Nos vemos em breve! 🔥<br><br>
+          📅 31/07 e 01/08 · @adimacatuba<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #3Dias
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Falta pouco. 🕊️\n\n3 dias para o Congresso ADI Macatuba 2026. Cada dia que passa é uma oportunidade de nos prepararmos em oração.\n\nDeus já está trabalhando. Nos vemos em breve! 🔥\n\n📅 31/07 e 01/08 · @adimacatuba\n\n#CongressoADIMacatuba #ADIMacatuba #3Dias')">📋 Copiar legenda 2</button>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories — 20h</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> <em>"3 DIAS! Compartilha esse story se você vai estar lá! 🙏🔥"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Contagem regressiva. <em>"Que tal separar esses 3 dias para orar especificamente pelo congresso? 🤲"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 29/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">29</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Terça-feira — 2 dias!</div>
+          <div class="day-type-list"><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">📱</span><h4>Stories – 2 Dias</h4>
+          <span class="time-chip">12h e 19h</span>
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories manhã (12h)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Contagem regressiva. <em>"Acorda! Faltam só 2 dias para o Congresso ADI Macatuba 2026! 🔥"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Enquete: "Você já está ansioso?" 🔥 MUITO! / 🙏 Em oração!</div>
+        </div>
+        <div class="story-block" style="margin-top:10px">
+          <div class="story-label">📱 Stories noite (19h)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> <em>"Antes de dormir, ore pelo congresso. Deus está ouvindo cada oração 🙏"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 30/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">30</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Quarta-feira — AMANHÃ! 🔥</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🖼️</span><h4>Post + Stories – Véspera do Congresso</h4>
+          <span class="time-chip">12h · 19h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte especial de véspera:</strong> Design emocional e impactante. "AMANHÃ" em tipografia gigante ou "1 DIA" com o visual do congresso. Este é o último post antes do evento — deve gerar máximo engajamento e ser amplamente compartilhável.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          AMANHÃ. 🔥🙏<br><br>
+          O dia chegou. Amanhã começa o Congresso ADI Macatuba 2026 e a expectativa não poderia ser maior.<br><br>
+          Deus já está se movendo. Os corações já estão preparados. A presença Dele já está entre nós.<br><br>
+          Nos vemos AMANHÃ! 📅 31/07 · ADI Macatuba<br><br>
+          Compartilha esse post! Que ninguém fique sem saber! 🔥<br><br>
+          #CongressoADIMacatuba #Amanhã #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'AMANHÃ. 🔥🙏\n\nO dia chegou. Amanhã começa o Congresso ADI Macatuba 2026 e a expectativa não poderia ser maior.\n\nDeus já está se movendo. Os corações já estão preparados. A presença Dele já está entre nós.\n\nNos vemos AMANHÃ! 📅 31/07 · ADI Macatuba\n\nCompartilha esse post! Que ninguém fique sem saber! 🔥\n\n#CongressoADIMacatuba #Amanhã #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Depois de semanas de oração, preparação e expectativa — chegou a véspera. ✨<br><br>
+          Amanhã começa algo que vai marcar a nossa história. Durma bem, ore, e chegue preparado.<br><br>
+          O Senhor tem algo especial para você. 🕊️<br><br>
+          Congresso ADI Macatuba 2026 · A partir de amanhã! 🙏<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #Véspera
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Depois de semanas de oração, preparação e expectativa — chegou a véspera. ✨\n\nAmanhã começa algo que vai marcar a nossa história. Durma bem, ore, e chegue preparado.\n\nO Senhor tem algo especial para você. 🕊️\n\nCongresso ADI Macatuba 2026 · A partir de amanhã! 🙏\n\n#CongressoADIMacatuba #ADIMacatuba #Véspera')">📋 Copiar legenda 2</button>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories — Tarde (19h)</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Cronômetro do Instagram apontando para 31/07. <em>"AMANHÃ começa o Congresso! 🔥 Toca para ver a programação!"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> <em>"Que horas você vai chegar amanhã? Me conta aqui! 👇"</em> — caixa de texto aberta</div>
+          <div class="story-item"><span class="story-time">Tela 3:</span> <em>"Que horas você vai chegar? ✅ No começo / ⏰ Um pouco depois"</em> — enquete</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASE 6: EVENTO ===== -->
+<section class="phase-section" id="phase-6">
+  <div class="phase-header">
+    <div class="phase-icon">🎉</div>
+    <div class="phase-intro">
+      <h2>Fase 6: Dias do Evento</h2>
+      <div class="phase-dates">31 de julho – 1 de agosto</div>
+      <div class="phase-goal">Cobertura ao vivo, bastidores e momentos marcantes. Maximize o alcance durante o evento.</div>
+      <span class="strategy-tag" style="background:#FFF0EE;color:#C83020">Estratégia: Live Coverage</span>
+    </div>
+  </div>
+
+  <!-- 31/07 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">31</div><div class="day-month">Jul</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Quinta-feira 🎉 DIA 1</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge live">Live/Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="event-day-banner">
+        <span class="ev-icon">🎉</span>
+        <div>
+          <h3>Dia 1 do Congresso!</h3>
+          <p>31 de julho de 2026 — Hoje começa!</p>
+        </div>
+      </div>
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🌅</span><h4>Post Manhã – Abre o Dia</h4>
+          <span class="time-chip">08h</span>
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          HOJE É O DIA! 🔥<br><br>
+          Hoje começa o Congresso ADI Macatuba 2026. O que Deus preparou para esses dois dias supera toda expectativa.<br><br>
+          Se você ainda não confirmou presença — AINDA DÁ TEMPO. Venha! A porta está aberta.<br><br>
+          📍 [endereço] · 🕗 [horário]<br><br>
+          Nos vemos hoje! 🙏🔥<br><br>
+          #CongressoADIMacatuba #HojeÉODia #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'HOJE É O DIA! 🔥\n\nHoje começa o Congresso ADI Macatuba 2026. O que Deus preparou para esses dois dias supera toda expectativa.\n\nSe você ainda não confirmou presença — AINDA DÁ TEMPO. Venha! A porta está aberta.\n\n📍 [endereço] · 🕗 [horário]\n\nNos vemos hoje! 🙏🔥\n\n#CongressoADIMacatuba #HojeÉODia #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          O momento chegou. ✨<br><br>
+          Semanas de oração e preparação culminam neste dia. Hoje à noite, o povo de Deus se reúne em Macatuba para um encontro histórico com a presença do Senhor.<br><br>
+          Venha. Traga alguém. Deus está esperando. 🕊️<br><br>
+          📍 [endereço] · 🕗 [horário de início]<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #Macatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'O momento chegou. ✨\n\nSemanas de oração e preparação culminam neste dia. Hoje à noite, o povo de Deus se reúne em Macatuba para um encontro histórico com a presença do Senhor.\n\nVenha. Traga alguém. Deus está esperando. 🕊️\n\n📍 [endereço] · 🕗 [horário de início]\n\n#CongressoADIMacatuba #ADIMacatuba #Macatuba')">📋 Copiar legenda 2</button>
+
+        <div class="divider"></div>
+        <div class="block-title">
+          <span class="block-icon">📱</span><h4>Stories – Durante o Evento</h4>
+          <span class="time-chip">Todo o dia</span>
+        </div>
+        <div class="story-block">
+          <div class="story-label">📱 Cobertura de Stories</div>
+          <div class="story-item"><span class="story-time">Pré-evento (1h antes):</span> <em>"Em 1 hora começa! Estamos nos preparando. Você já está a caminho? 🏃"</em></div>
+          <div class="story-item"><span class="story-time">Chegada dos participantes:</span> Vídeo curto das pessoas chegando. <em>"O povo de Deus está chegando! 🔥"</em></div>
+          <div class="story-item"><span class="story-time">Durante a adoração:</span> Clipe de 10–15s da adoração (respeitando o momento). <em>"A presença de Deus está aqui! 🕊️"</em></div>
+          <div class="story-item"><span class="story-time">Momento da Palavra:</span> Story com frase marcante do pregador em tempo real. Fundo simples, texto grande.</div>
+          <div class="story-item"><span class="story-time">Encerramento do 1º dia:</span> <em>"Que noite, gente! 😭🔥 Deus se moveu de forma poderosa. Amanhã tem mais — 1º de agosto, mesmo horário!"</em></div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-title">💡 Durante o evento</div>
+          Evite transmissão ao vivo durante momentos de ministração intensa (oração, altar). Prefira stories curtos de 15s para manter o alcance sem interromper o espírito do culto. Documente os bastidores (equipe de louvor, preparação do palco) — esse conteúdo performa muito bem.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01/08 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">01</div><div class="day-month">Ago</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Sexta-feira 🎉 DIA 2 · FINAL</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge live">Live/Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="event-day-banner" style="background:linear-gradient(135deg,#7030C8,#9050E8)">
+        <span class="ev-icon">🔥</span>
+        <div>
+          <h3>Dia 2 — Grande Final!</h3>
+          <p>1º de agosto de 2026</p>
+        </div>
+      </div>
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🌅</span><h4>Post Manhã – Dia 2</h4>
+          <span class="time-chip">08h</span>
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          DIA 2. E o melhor ainda está por vir. 🔥<br><br>
+          Ontem foi incrível. Mas Deus ainda não terminou. Hoje, 1º de agosto, é o dia de encerramento do Congresso ADI Macatuba 2026 — e o Senhor guarda o melhor para o fim.<br><br>
+          Se você não pôde vir ontem — VENHA HOJE.<br>
+          📍 [endereço] · 🕗 [horário]<br><br>
+          #CongressoADIMacatuba #Dia2 #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'DIA 2. E o melhor ainda está por vir. 🔥\n\nOntem foi incrível. Mas Deus ainda não terminou. Hoje, 1º de agosto, é o dia de encerramento do Congresso ADI Macatuba 2026 — e o Senhor guarda o melhor para o fim.\n\nSe você não pôde vir ontem — VENHA HOJE.\n📍 [endereço] · 🕗 [horário]\n\n#CongressoADIMacatuba #Dia2 #ADIMacatuba')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Ontem foi impossível de descrever. 🕊️<br><br>
+          Deus tocou corações de formas que as palavras não conseguem alcançar. E hoje é o segundo e último dia do Congresso ADI Macatuba 2026.<br><br>
+          Venha encerrar com a gente. Ainda tem muito para receber! 🙏<br><br>
+          📍 [endereço] · 🕗 [horário]<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #Dia2
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Ontem foi impossível de descrever. 🕊️\n\nDeus tocou corações de formas que as palavras não conseguem alcançar. E hoje é o segundo e último dia do Congresso ADI Macatuba 2026.\n\nVenha encerrar com a gente. Ainda tem muito para receber! 🙏\n\n📍 [endereço] · 🕗 [horário]\n\n#CongressoADIMacatuba #ADIMacatuba #Dia2')">📋 Copiar legenda 2</button>
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories do Dia 2</div>
+          <div class="story-item"><span class="story-time">Manhã:</span> Bastidores da preparação para o dia final. Equipe orando, arrumando o espaço.</div>
+          <div class="story-item"><span class="story-time">Durante o evento:</span> Repetir estratégia do dia 1 — frases da pregação, momentos de adoração, participantes (com autorização).</div>
+          <div class="story-item"><span class="story-time">Encerramento:</span> <em>"CONGRESSO ADI MACATUBA 2026 — CONCLUÍDO! 🙏✨ Obrigado, Senhor! Obrigado a cada um que esteve presente. Deus foi fiel!"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHASE 7: PÓS-EVENTO ===== -->
+<section class="phase-section" id="phase-7">
+  <div class="phase-header">
+    <div class="phase-icon">🙏</div>
+    <div class="phase-intro">
+      <h2>Fase 7: Pós-Evento</h2>
+      <div class="phase-dates">2 de agosto – 7 de agosto</div>
+      <div class="phase-goal">Consolidar memória do evento, gerar conteúdo duradouro e fortalecer o vínculo com a comunidade.</div>
+      <span class="strategy-tag" style="background:#F0F8F4;color:#287A50">Estratégia: Memory & Gratitude</span>
+    </div>
+  </div>
+
+  <!-- 02/08 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">02</div><div class="day-month">Ago</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Sábado — Recap Dia 1</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">📸</span><h4>Post – Recap e Gratidão</h4>
+          <span class="time-chip">11h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Carrossel de fotos:</strong> 5–10 fotos do evento (momentos de adoração, pregação, comunidade, bastidores). A arte de capa deve ter uma frase marcante. Mantenha a identidade visual.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          O Congresso ADI Macatuba 2026 aconteceu — e Deus foi fiel. ✨🙏<br><br>
+          Dois dias que vão ressoar por muito tempo em nossos corações. Adoração que tocou o céu. Palavra que transformou vidas. Uma comunidade que se uniu no nome de Jesus.<br><br>
+          Obrigado a cada um que esteve presente. Obrigado à nossa equipe. E acima de tudo — obrigado, Senhor! 🙌<br><br>
+          Compartilha um momento marcante nos comentários 👇<br><br>
+          #CongressoADIMacatuba #ADIMacatuba #GratidãoADeus
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'O Congresso ADI Macatuba 2026 aconteceu — e Deus foi fiel. ✨🙏\n\nDois dias que vão ressoar por muito tempo em nossos corações. Adoração que tocou o céu. Palavra que transformou vidas. Uma comunidade que se uniu no nome de Jesus.\n\nObrigado a cada um que esteve presente. Obrigado à nossa equipe. E acima de tudo — obrigado, Senhor! 🙌\n\nCompartilha um momento marcante nos comentários 👇\n\n#CongressoADIMacatuba #ADIMacatuba #GratidãoADeus')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          Ainda processando tudo que aconteceu... 🕊️<br><br>
+          O Congresso ADI Macatuba 2026 foi mais do que um evento. Foi um reencontro com Deus, com a comunidade, com o nosso propósito.<br><br>
+          Que cada palavra recebida se transforme em ação. Que cada toque do Espírito Santo gere frutos duradouros. 🙏<br><br>
+          Queremos ouvir de você: o que Deus fez na sua vida? Conta para a gente 👇<br><br>
+          #CongressoADIMacatuba #ADIMacatuba
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Ainda processando tudo que aconteceu... 🕊️\n\nO Congresso ADI Macatuba 2026 foi mais do que um evento. Foi um reencontro com Deus, com a comunidade, com o nosso propósito.\n\nQue cada palavra recebida se transforme em ação. Que cada toque do Espírito Santo gere frutos duradouros. 🙏\n\nQueremos ouvir de você: o que Deus fez na sua vida? Conta para a gente 👇\n\n#CongressoADIMacatuba #ADIMacatuba')">📋 Copiar legenda 2</button>
+
+        <div class="divider"></div>
+        <div class="story-block">
+          <div class="story-label">📱 Stories</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> Compartilhar fotos dos participantes (UGC) com agradecimento. <em>"Obrigado por estar conosco! 🙏"</em></div>
+          <div class="story-item"><span class="story-time">Tela 2:</span> Caixa de perguntas: <em>"O que Deus fez na sua vida durante o Congresso? Me conta aqui! 🙏"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05/08 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">05</div><div class="day-month">Ago</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Quarta-feira</div>
+          <div class="day-type-list"><span class="type-badge reels">Reels</span><span class="type-badge story">Stories</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🎬</span><h4>Reels – Vídeo Memória do Congresso</h4>
+          <span class="time-chip">19h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Reel de 30–60s:</strong> Compilação dos melhores momentos do congresso com música emocionante de fundo (louvor da própria ADI Macatuba ou instrumental). Texto na tela com frases marcantes do evento. Este é o vídeo que vai permanecer como memória e registro histórico. Alta qualidade de edição.
+        </div>
+        <div class="story-block" style="margin-top:12px">
+          <div class="story-label">📱 Stories</div>
+          <div class="story-item"><span class="story-time">Tela 1:</span> <em>"O vídeo mais especial saiu! Assiste e compartilha 🙏🔥 [→ seta para o feed]"</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07/08 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleCard(this)">
+      <div class="day-header-left">
+        <div class="day-date-block"><div class="day-num">07</div><div class="day-month">Ago</div></div>
+        <div class="day-info">
+          <div class="day-weekday">Sexta-feira — Post Final</div>
+          <div class="day-type-list"><span class="type-badge post">Post</span></div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="content-block">
+        <div class="block-title">
+          <span class="block-icon">🙌</span><h4>Post – Agradecimento Final</h4>
+          <span class="time-chip">19h</span>
+        </div>
+        <div class="content-desc">
+          <strong>Arte clean de encerramento:</strong> Fundo simples, tipografia elegante com mensagem de gratidão. Pode incluir número de participantes ou outros dados marcantes do evento.
+        </div>
+        <span class="label-sm">Opção 1 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 1</span>
+          Do fundo do nosso coração: OBRIGADO. 🙏✨<br><br>
+          Obrigado a cada pessoa que participou do Congresso ADI Macatuba 2026. Cada oração, cada presença, cada momento de adoração construiu algo que não tem preço.<br><br>
+          E se Deus foi tão fiel neste congresso, imagine o que Ele ainda tem preparado para nós. O melhor ainda está por vir. 🔥<br><br>
+          Até o próximo encontro!<br><br>
+          #ADIMacatuba #CongressoADIMacatuba #Macatuba #GratidãoADeus
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'Do fundo do nosso coração: OBRIGADO. 🙏✨\n\nObrigado a cada pessoa que participou do Congresso ADI Macatuba 2026. Cada oração, cada presença, cada momento de adoração construiu algo que não tem preço.\n\nE se Deus foi tão fiel neste congresso, imagine o que Ele ainda tem preparado para nós. O melhor ainda está por vir. 🔥\n\nAté o próximo encontro!\n\n#ADIMacatuba #CongressoADIMacatuba #Macatuba #GratidãoADeus')">📋 Copiar legenda 1</button>
+        <span class="label-sm" style="margin-top:14px">Opção 2 de legenda</span>
+        <div class="caption-card">
+          <span class="caption-num">Legenda 2</span>
+          O Congresso passou. A transformação, não. 🕊️<br><br>
+          Aquilo que Deus plantou nesses dois dias continua crescendo. Em cada coração que foi tocado, em cada vida que foi renovada.<br><br>
+          Somos gratos a Deus, à nossa liderança e a VOCÊ, que fez parte dessa história. 🙌<br><br>
+          Que a chama continue acesa! 🔥<br><br>
+          #ADIMacatuba #CongressoADIMacatuba #GratidãoADeus
+        </div>
+        <button class="copy-btn" onclick="copyText(this, 'O Congresso passou. A transformação, não. 🕊️\n\nAquilo que Deus plantou nesses dois dias continua crescendo. Em cada coração que foi tocado, em cada vida que foi renovada.\n\nSomos gratos a Deus, à nossa liderança e a VOCÊ, que fez parte dessa história. 🙌\n\nQue a chama continue acesa! 🔥\n\n#ADIMacatuba #CongressoADIMacatuba #GratidãoADeus')">📋 Copiar legenda 2</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Desenvolvido para <span>@adimacatuba</span> · Congresso 2026
+</footer>
+
+<script>
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const phases = document.querySelectorAll('.phase-section');
+
+  function showPhase(n) {
+    phases.forEach((p, i) => {
+      p.classList.toggle('active', i === n);
+    });
+    tabBtns.forEach((b, i) => {
+      b.classList.toggle('active', i === n);
+    });
+    // Scroll tab into view
+    tabBtns[n].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleCard(header) {
+    const card = header.closest('.day-card');
+    card.classList.toggle('open');
+  }
+
+  function copyText(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✅ Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copiar legenda ' + (btn.textContent.includes('1') ? '1' : '2');
+        btn.classList.remove('copied');
+      }, 2000);
+    }).catch(() => {
+      // fallback
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      btn.textContent = '✅ Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.textContent = '📋 Copiar legenda';
+      }, 2000);
+    });
+  }
+
+  // Auto-open first card in each section when switching tabs
+  document.querySelectorAll('.phase-section').forEach(section => {
+    const firstCard = section.querySelector('.day-card');
+    if (firstCard) firstCard.classList.add('open');
+  });
+</script>
+</body>
+</html>
